@@ -1,0 +1,110 @@
+/* src/style.css — paste this whole file */
+
+/* Theme variables — change these to taste */
+/* ---------------------------
+  Tailwind directives (required)
+  Keep these if they already exist
+---------------------------- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------
+  Optional small visual polish
+  (paste this AFTER the Tailwind lines)
+---------------------------- */
+
+:root{
+  --app-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --card-bg: rgba(118, 13, 13, 0.925);
+  --muted: #94a3b8; /* slate-400 */
+  --accent: #0ea5e9; /* sky-500 */
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--app-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: blueviolet;
+}
+
+/* Slightly larger default text for readability */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+/* Improve input appearance on all browsers */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  outline: none;
+  line-height: 1.2;
+}
+
+/* Soft inner shadow for the form card */
+.shadow-inner {
+  box-shadow: inset 0 6px 18px rgba(15, 23, 42, 0.03);
+}
+
+/* Main card border/shadow */
+.card-border {
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: var(--card-bg);
+}
+
+/* Nice rounded inputs when using plain CSS (Tailwind already sets these) */
+.rounded-input {
+  border-radius: 12px;
+  padding: 0.75rem;
+  border: 1px solid rgba(15,23,42,0.06);
+}
+
+/* Focus ring fallback for older browsers */
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 0 4px rgba(14,165,233,0.12);
+  border-color: rgba(14,165,233,0.9);
+}
+
+/* Make preformatted itinerary text comfortable to read */
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Decorative blurred blobs for background (used by layout) */
+.bg-blob {
+  position: absolute;
+  filter: blur(48px);
+  opacity: 0.45;
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .md\\:col-span-1 { grid-column: span 1 / span 1; }
+  .md\\:col-span-2 { grid-column: span 1 / span 1; }
+  .max-w-6xl { padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* Small utility: lighten card background on hover (desktop) */
+@media (hover: hover) {
+  .card-hover:hover {
+    transform: translateY(-4px);
+    transition: transform 200ms ease;
+  }
+}
